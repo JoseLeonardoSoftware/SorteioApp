@@ -1,0 +1,11 @@
+{
+  "name": "Quem é Você?",
+  "short_name": "Quem é Você",
+  "description": "Roleta de fotos e sorteio divertido",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10101b",
+  "theme_color": "#10101b",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

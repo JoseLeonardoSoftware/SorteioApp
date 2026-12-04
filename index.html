@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10101b">
+  <meta name="description" content="Crie uma roleta de fotos e descubra quem será sorteado!">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Quem é Você?</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand-mark">?</div>
+      <div><p class="eyebrow">SORTEIO DE FOTOS</p><h1>Quem é <span>Você?</span></h1></div>
+      <button id="resetBtn" class="icon-btn" aria-label="Limpar projeto" title="Limpar projeto">↻</button>
+    </header>
+
+    <section class="panel setup">
+      <div class="section-heading"><span class="step">01</span><div><h2>Prepare sua rodada</h2><p>Defina o tema e a mensagem do sorteio.</p></div></div>
+      <label for="theme">Tema da rodada</label>
+      <input id="theme" maxlength="80" placeholder="Ex.: Quem é o mais engraçado?">
+      <label for="description">Descrição que aparecerá no resultado</label>
+      <textarea id="description" rows="3" maxlength="240" placeholder="Ex.: A pessoa escolhida terá que contar uma piada!"></textarea>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><span class="step">02</span><div><h2>Adicione as fotos</h2><p>Use a câmera ou escolha imagens da galeria.</p></div></div>
+      <div class="add-actions">
+        <label class="action primary" for="cameraInput"><span>＋</span> Tirar foto</label>
+        <label class="action secondary" for="galleryInput"><span>▧</span> Galeria</label>
+        <input id="cameraInput" class="hidden" type="file" accept="image/*" capture="environment">
+        <input id="galleryInput" class="hidden" type="file" accept="image/*" multiple>
+      </div>
+      <div class="photo-summary"><strong id="photoCount">0 fotos</strong><span id="photoHint">Adicione pelo menos 2 fotos para sortear.</span></div>
+      <div id="photoGrid" class="photo-grid"><div class="empty-state"><div class="empty-icon">▧</div><strong>Sua roleta está vazia</strong><span>As fotos adicionadas aparecerão aqui.</span></div></div>
+    </section>
+
+    <section class="panel roulette-panel">
+      <div class="section-heading"><span class="step">03</span><div><h2>Hora do sorteio</h2><p>Prepare-se para descobrir quem é você!</p></div></div>
+      <div id="roulette" class="roulette" aria-live="polite">
+        <div class="roulette-track" id="rouletteTrack"><div class="roulette-placeholder">Suas fotos vão aparecer aqui</div></div>
+      </div>
+      <div class="pointer"></div>
+      <button id="spinBtn" class="spin-btn" disabled><span>✦</span> GIRAR A ROLETA</button>
+      <p class="spin-note">O carrossel gira por cerca de 7 segundos.</p>
+    </section>
+
+    <footer>QUEM É VOCÊ? <span>•</span> SUA BRINCADEIRA, SUAS REGRAS</footer>
+  </main>
+
+  <div id="resultOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="result-card">
+      <button id="closeResult" class="close-btn" aria-label="Fechar">×</button>
+      <div class="confetti" aria-hidden="true">✦　✧　✦　✧　✦</div>
+      <p class="result-kicker">O DESTINO ESCOLHEU...</p>
+      <h2 id="resultTitle">Quem é você?</h2>
+      <div class="winner-frame"><img id="winnerImage" alt="Foto sorteada"></div>
+      <div class="result-copy"><span class="result-label">TEMA</span><h3 id="winnerTheme"></h3><span class="result-label">DESCRIÇÃO</span><p id="winnerDescription"></p></div>
+      <button id="againBtn" class="spin-btn">✦ SORTEAR NOVAMENTE</button>
+      <button id="backBtn" class="text-btn">Voltar para a roleta</button>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
